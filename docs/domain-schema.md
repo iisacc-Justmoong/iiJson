@@ -35,20 +35,18 @@ auto text = stringify(value, project);
 
 ## 구성 요소
 
-| API | 계약 |
-| --- | --- |
-| `Schema::any()` 또는 기본 생성자 | JSON으로 표현 가능한 임의의 값이다. 자원 제한과 바이너리 거부는 유지한다. |
-| `null()`, `boolean()` | 해당 자료형만 허용한다. |
-| `integer(minimum, maximum)` | signed 64비트 범위의 정수를 허용한다. unsigned 저장 변형도 해당 범위이면 허용한다. |
-| `unsigned_integer(minimum, maximum)` | unsigned 64비트 범위의 정수이다. signed 저장 변형의 비음수도 허용한다. |
-| `number(minimum, maximum)` | 정수와 실수를 허용한다. 생략한 경계는 제한하지 않으며 양쪽 경계를 포함한다. |
-| `string(SizeBounds)` | 유니코드 스칼라 값 개수를 검사한다. 그래핌이나 UTF-8 바이트 개수와 다르다. |
-| `array(element, SizeBounds)` | 원소 개수와 모든 원소의 스키마를 검사한다. |
-| `object(fields, AdditionalFields)` | 이름별 필드 스키마와 필수 여부를 검사한다. 기본값은 미정의 필드 거부이다. |
-| `literal(value)`, `enumeration(values)` | 지정된 JSON 값과 일치해야 한다. 구조화된 값도 허용한다. |
-| `one_of(alternatives)` | 정확히 하나의 대안에 일치해야 한다. 두 개 이상 일치해도 실패한다. |
-| `nullable()` | 원본을 변경하지 않고 명시적 null도 허용하는 정의를 만든다. null에서는 나머지 제약과 refinement를 실행하지 않는다. |
-| `refine(validator)` | 기본 구조가 검증된 뒤 추가 업무 규칙을 실행한다. |
+- API: `Schema::any()` 또는 기본 생성자; 계약: JSON으로 표현 가능한 임의의 값이다. 자원 제한과 바이너리 거부는 유지한다.
+- API: `null()`, `boolean()`; 계약: 해당 자료형만 허용한다.
+- API: `integer(minimum, maximum)`; 계약: signed 64비트 범위의 정수를 허용한다. unsigned 저장 변형도 해당 범위이면 허용한다.
+- API: `unsigned_integer(minimum, maximum)`; 계약: unsigned 64비트 범위의 정수이다. signed 저장 변형의 비음수도 허용한다.
+- API: `number(minimum, maximum)`; 계약: 정수와 실수를 허용한다. 생략한 경계는 제한하지 않으며 양쪽 경계를 포함한다.
+- API: `string(SizeBounds)`; 계약: 유니코드 스칼라 값 개수를 검사한다. 그래핌이나 UTF-8 바이트 개수와 다르다.
+- API: `array(element, SizeBounds)`; 계약: 원소 개수와 모든 원소의 스키마를 검사한다.
+- API: `object(fields, AdditionalFields)`; 계약: 이름별 필드 스키마와 필수 여부를 검사한다. 기본값은 미정의 필드 거부이다.
+- API: `literal(value)`, `enumeration(values)`; 계약: 지정된 JSON 값과 일치해야 한다. 구조화된 값도 허용한다.
+- API: `one_of(alternatives)`; 계약: 정확히 하나의 대안에 일치해야 한다. 두 개 이상 일치해도 실패한다.
+- API: `nullable()`; 계약: 원본을 변경하지 않고 명시적 null도 허용하는 정의를 만든다. null에서는 나머지 제약과 refinement를 실행하지 않는다.
+- API: `refine(validator)`; 계약: 기본 구조가 검증된 뒤 추가 업무 규칙을 실행한다.
 
 `SizeBounds{minimum, maximum}`는 양 끝을 포함하며 기본값은 `0`부터 `size_t` 최댓값이다. 필드 누락과 null은 별개이다. `Field::optional`은 누락을 허용하고 `nullable()`은 실제로 존재하는 null을 허용한다. 필드에 기본값을 삽입하거나 입력 데이터를 수정하지 않는다. 미정의 필드를 허용하려면 `AdditionalFields::allow`를 명시한다. 허용된 필드도 JSON 자원 검사를 통과해야 한다.
 
