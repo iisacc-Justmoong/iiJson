@@ -172,6 +172,9 @@ The original code and documentation in this repository are licensed under the
 [Apache License 2.0](LICENSE). Third-party code, libraries, fonts, tools, and model
 weights retain their respective licenses.
 
+The copyright notice and distribution attribution are in [NOTICE](NOTICE).
+See [docs/License.md](docs/License.md) for the Korean license guide.
+
 ## Source header layout
 
 Public headers and implementations live together under `src/`, with schema and
@@ -204,3 +207,10 @@ and verify a staged installed consumer after changing source/header paths.
 - Human documentation: [documentation index](docs/README.md).
 - Structured agent documentation: [agent index](docs/agent-index.json).
 <!-- workspace-docs:readme:end -->
+
+---
+수정: Codex (GPT-6) · 2026-12-09 21:46 KST · Apache-2.0 고지와 제품 라이선스 범위 정리
+
+## 작성·변경 기록
+
+- 변경: Codex | 2026-12-09T21:46:21+09:00 | Apache-2.0 고지와 제품 라이선스 범위 정리
