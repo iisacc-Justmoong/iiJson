@@ -161,24 +161,19 @@ The independent consumer in `tests/consumer` disables Qt, Threads and provider
 and Core discovery and checks that no Core target was imported. Native and WASM
 build/execution evidence are recorded by the integration validation, separately.
 
-Original code is Apache-2.0; see `LICENSE`. Grammar reference:
+Original code is licensed under Apache 2.0. See `LICENSE`. Grammar reference:
 [RFC 8259](https://www.rfc-editor.org/rfc/rfc8259).
 
 ## License
 
 SPDX-License-Identifier: Apache-2.0
 
-iiJson is licensed under the
-[Apache License, Version 2.0](LICENSE) (SPDX `Apache-2.0`).
-The copyright notice is `Copyright (c) 2026 iisacc`. Attribution for this
-distribution is in [NOTICE](NOTICE). The Korean statement of the same policy
-is [docs/License.md](docs/License.md).
+The original code and documentation in this repository are licensed under the
+[Apache License 2.0](LICENSE). Third-party code, libraries, fonts, tools, and model
+weights retain their respective licenses.
 
-iisacc products under Product are licensed under the GNU Affero General
-Public License (AGPL).
-
-Third-party and vendored code, libraries, fonts, tools, and model weights
-keep their original licenses.
+The copyright notice and distribution attribution are in [NOTICE](NOTICE).
+See [docs/License.md](docs/License.md) for the Korean license guide.
 
 ## Source header layout
 
@@ -212,3 +207,10 @@ and verify a staged installed consumer after changing source/header paths.
 - Human documentation: [documentation index](docs/README.md).
 - Structured agent documentation: [agent index](docs/agent-index.json).
 <!-- workspace-docs:readme:end -->
+
+---
+수정: Codex (GPT-6) · 2026-12-09 21:46 KST · Apache-2.0 고지와 제품 라이선스 범위 정리
+
+## 작성·변경 기록
+
+- 변경: Codex | 2026-12-09T21:46:21+09:00 | Apache-2.0 고지와 제품 라이선스 범위 정리

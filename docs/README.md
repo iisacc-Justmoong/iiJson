@@ -5,17 +5,22 @@
 
 Markdown is the maintained human source. Agent JSON is a structured, source-traceable projection.
 
-| Document | Agent JSON |
-| --- | --- |
-| [`AGENT.md`](../AGENT.md) | [JSON](entrypoints/AGENT.agent.json) |
-| [`README.md`](../README.md) | [JSON](entrypoints/README.agent.json) |
-| [`docs/DynamicLinking.md`](DynamicLinking.md) | [JSON](DynamicLinking.agent.json) |
-| [`docs/License.md`](License.md) | [JSON](License.agent.json) |
-| [`docs/WindowsBuildAndRun.md`](WindowsBuildAndRun.md) | [JSON](WindowsBuildAndRun.agent.json) |
-| [`docs/documentation-structure.md`](documentation-structure.md) | [JSON](documentation-structure.agent.json) |
-| [`docs/domain-schema.md`](domain-schema.md) | [JSON](domain-schema.agent.json) |
-| [`docs/duplicate-key-policy.md`](duplicate-key-policy.md) | [JSON](duplicate-key-policy.agent.json) |
-| [`docs/native-numbers.md`](native-numbers.md) | [JSON](native-numbers.agent.json) |
-| [`docs/ontology.md`](ontology.md) | [JSON](ontology.agent.json) |
-| [`docs/sdk-independence.md`](sdk-independence.md) | [JSON](sdk-independence.agent.json) |
+- Document: [`AGENT.md`](../AGENT.md); Agent JSON: [JSON](entrypoints/AGENT.agent.json)
+- Document: [`README.md`](../README.md); Agent JSON: [JSON](entrypoints/README.agent.json)
+- Document: [`docs/DynamicLinking.md`](DynamicLinking.md); Agent JSON: [JSON](DynamicLinking.agent.json)
+- Document: [`docs/License.md`](License.md); Agent JSON: [JSON](License.agent.json)
+- Document: [`docs/WindowsBuildAndRun.md`](WindowsBuildAndRun.md); Agent JSON: [JSON](WindowsBuildAndRun.agent.json)
+- Document: [`docs/documentation-structure.md`](documentation-structure.md); Agent JSON: [JSON](documentation-structure.agent.json)
+- Document: [`docs/domain-schema.md`](domain-schema.md); Agent JSON: [JSON](domain-schema.agent.json)
+- Document: [`docs/duplicate-key-policy.md`](duplicate-key-policy.md); Agent JSON: [JSON](duplicate-key-policy.agent.json)
+- Document: [`docs/native-numbers.md`](native-numbers.md); Agent JSON: [JSON](native-numbers.agent.json)
+- Document: [`docs/ontology.md`](ontology.md); Agent JSON: [JSON](ontology.agent.json)
+- Document: [`docs/sdk-independence.md`](sdk-independence.md); Agent JSON: [JSON](sdk-independence.agent.json)
 <!-- workspace-docs:document-map:end -->
+
+---
+수정: Codex (GPT-6) · 2026-12-09 21:46 KST · Apache-2.0 고지와 제품 라이선스 범위 정리
+
+## 작성·변경 기록
+
+- 변경: Codex | 2026-12-09T21:46:21+09:00 | Apache-2.0 고지와 제품 라이선스 범위 정리

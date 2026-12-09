@@ -10,9 +10,9 @@
   },
   "source": {
     "path": "README.md",
-    "sha256": "47ef510894006d4d19250c6020f0196e01c516e6c2b336308ef787979a929185",
-    "bytes": 10505,
-    "line_count": 214,
+    "sha256": "0b4a9987c12427f24a302eba07c30d7875b1163b3f4f3577cdbc720f75d77777",
+    "bytes": 10626,
+    "line_count": 216,
     "encoding": "utf-8",
     "language": "en"
   },
@@ -63,39 +63,46 @@
       "id": "b000006",
       "kind": "blank",
       "start_line": 8,
-      "end_line": 9,
-      "raw": "\n\n"
+      "end_line": 8,
+      "raw": "\n"
     },
     {
       "id": "b000007",
+      "kind": "blank",
+      "start_line": 9,
+      "end_line": 9,
+      "raw": "\n"
+    },
+    {
+      "id": "b000008",
       "kind": "paragraph",
       "start_line": 10,
       "end_line": 13,
       "raw": "iiJson provides native C++23 JSON, domain schemas and optional ontology\ncontracts independently of other SDK modules. The JSON value tree, error\ncontract and UTF-8 validation belong to this module. It imports no Core,\nruntime, thread pool, file provider or Qt package and does not create files.\n"
     },
     {
-      "id": "b000008",
+      "id": "b000009",
       "kind": "blank",
       "start_line": 14,
       "end_line": 14,
       "raw": "\n"
     },
     {
-      "id": "b000009",
+      "id": "b000010",
       "kind": "paragraph",
       "start_line": 15,
       "end_line": 16,
       "raw": "The contract tests include `<optional>` directly when defining their optional\nsettings field, so MSVC builds do not depend on libc++ transitive includes.\n"
     },
     {
-      "id": "b000010",
+      "id": "b000011",
       "kind": "blank",
       "start_line": 17,
       "end_line": 17,
       "raw": "\n"
     },
     {
-      "id": "b000011",
+      "id": "b000012",
       "kind": "fenced_code",
       "start_line": 18,
       "end_line": 21,
@@ -105,14 +112,14 @@
       "closed": true
     },
     {
-      "id": "b000012",
+      "id": "b000013",
       "kind": "blank",
       "start_line": 22,
       "end_line": 22,
       "raw": "\n"
     },
     {
-      "id": "b000013",
+      "id": "b000014",
       "kind": "fenced_code",
       "start_line": 23,
       "end_line": 28,
@@ -122,70 +129,70 @@
       "closed": true
     },
     {
-      "id": "b000014",
+      "id": "b000015",
       "kind": "blank",
       "start_line": 29,
       "end_line": 29,
       "raw": "\n"
     },
     {
-      "id": "b000015",
+      "id": "b000016",
       "kind": "paragraph",
       "start_line": 30,
       "end_line": 43,
       "raw": "The codec implements an RFC 8259 profile: UTF-8 only, no BOM, comments or trailing\ncommas, no duplicate decoded keys, no unpaired surrogates, no nonfinite numbers.\nEscaped NUL is preserved. Missing keys, explicit null, false, empty strings and\nempty containers remain distinct. Integers require exact signed/unsigned 64-bit\nrange; nonnegative values up to INT64_MAX decode as signed integers, larger ones\nas unsigned. Integer overflow never falls back to double. Decimal/exponent tokens\ndecode to finite binary64; underflow and overflow are rejected. Binary64 rounding\notherwise follows the target standard library. Targets without floating\n`from_chars` use a private classic-locale stream, with the same overflow,\nunderflow-to-zero and representable-subnormal tests; no process locale changes.\nOutput uses a locale-independent classic stream, retains\na decimal/exponent marker for real values (including negative zero), UTF-8 byte\nkey order and compact escapes. JSON cannot retain small positive integers' C++\nsigned/unsigned distinction. Binary Value alternatives require a domain encoding.\n"
     },
     {
-      "id": "b000016",
+      "id": "b000017",
       "kind": "blank",
       "start_line": 44,
       "end_line": 44,
       "raw": "\n"
     },
     {
-      "id": "b000017",
+      "id": "b000018",
       "kind": "paragraph",
       "start_line": 45,
       "end_line": 50,
       "raw": "`Limits` bounds input bytes, output bytes, decoded bytes per string, total items\n(each value and object key), and depth. The root has depth one, including scalars;\nthe hard ceiling is 256. Defaults are 8 MiB input/output, 1 MiB per string,\n100,000 items, depth 64. No partial document/output is returned on failure. Bad\nallocation is an exception; grammar/policy errors are `expected` errors. Parsing\ndoes not normalize Unicode, interpret paths/URLs, infer dates or coerce DTOs.\n"
     },
     {
-      "id": "b000018",
+      "id": "b000019",
       "kind": "blank",
       "start_line": 51,
       "end_line": 51,
       "raw": "\n"
     },
     {
-      "id": "b000019",
+      "id": "b000020",
       "kind": "paragraph",
       "start_line": 52,
       "end_line": 58,
       "raw": "Formats with an existing last-key-wins contract may explicitly call\n`parse_with_duplicate_keys(text, DuplicateKeyPolicy::last_wins, limits)`.\nNormal `parse`, schema parsing and `Codec<T>` remain strict. Every repeated\nvalue still consumes the normal grammar and resource limits; validate the\nreturned value separately when the legacy format also needs a schema. See the\n[duplicate-key policy](docs/duplicate-key-policy.md) and\n[example](example/legacy-duplicate-policy.cpp).\n"
     },
     {
-      "id": "b000020",
+      "id": "b000021",
       "kind": "blank",
       "start_line": 59,
       "end_line": 59,
       "raw": "\n"
     },
     {
-      "id": "b000021",
+      "id": "b000022",
       "kind": "paragraph",
       "start_line": 60,
       "end_line": 63,
       "raw": "Specialize `ii::json::Codec<T>` with explicit `encode(const T&) -> Result<Value>`\nand `decode(const Value&) -> Result<T>`. `encode<T>` / `decode<T>` apply the\nbounded text codec around these conversions. Existing manual codecs remain\nsupported; see `tests/contracts.cpp`.\n"
     },
     {
-      "id": "b000022",
+      "id": "b000023",
       "kind": "blank",
       "start_line": 64,
       "end_line": 64,
       "raw": "\n"
     },
     {
-      "id": "b000023",
+      "id": "b000024",
       "kind": "heading",
       "start_line": 65,
       "end_line": 65,
@@ -194,28 +201,28 @@
       "title": "Domain schemas"
     },
     {
-      "id": "b000024",
+      "id": "b000025",
       "kind": "blank",
       "start_line": 66,
       "end_line": 66,
       "raw": "\n"
     },
     {
-      "id": "b000025",
+      "id": "b000026",
       "kind": "paragraph",
       "start_line": 67,
       "end_line": 70,
       "raw": "Include `<iiJson/Schema.h>` to declare owned, immutable domain schemas. Compose\nrequired/optional fields, nested objects and arrays, nullable values, numeric\nranges, Unicode string lengths, literals, enumerations, exactly-one alternatives\nand custom business rules. Unknown object fields are rejected by default.\n"
     },
     {
-      "id": "b000026",
+      "id": "b000027",
       "kind": "blank",
       "start_line": 71,
       "end_line": 71,
       "raw": "\n"
     },
     {
-      "id": "b000027",
+      "id": "b000028",
       "kind": "fenced_code",
       "start_line": 72,
       "end_line": 84,
@@ -225,56 +232,56 @@
       "closed": true
     },
     {
-      "id": "b000028",
+      "id": "b000029",
       "kind": "blank",
       "start_line": 85,
       "end_line": 85,
       "raw": "\n"
     },
     {
-      "id": "b000029",
+      "id": "b000030",
       "kind": "paragraph",
       "start_line": 86,
       "end_line": 94,
       "raw": "Validation returns `Result<void>` and reports an RFC 6901 pointer in\n`Error::path`, such as `/tracks/0/name`. It neither inserts missing values nor\ncoerces types. Document resource limits also apply to unrestricted/unknown\nfields; `Limits::schema_steps` independently bounds schema evaluation.\nAdding `static const Schema& schema()` or `static Schema schema()` to a `Codec<T>`\nautomatically validates decoded trees before DTO conversion and encoded trees\nbefore JSON output. The runnable [domain example](example/domain-schema.cpp)\nshows the complete integration. See the Korean\n[domain schema contract](docs/domain-schema.md) for exact semantics and limits.\n"
     },
     {
-      "id": "b000030",
+      "id": "b000031",
       "kind": "blank",
       "start_line": 95,
       "end_line": 95,
       "raw": "\n"
     },
     {
-      "id": "b000031",
+      "id": "b000032",
       "kind": "paragraph",
       "start_line": 96,
       "end_line": 99,
       "raw": "These are native C++ domain contracts; loading external JSON Schema documents\nor resolving remote references is outside this API. Qt, storage and Core Runtime\ndependencies remain absent. Rebuild consumers together with the library because\nthe public error and limits structures gained fields.\n"
     },
     {
-      "id": "b000032",
+      "id": "b000033",
       "kind": "blank",
       "start_line": 100,
       "end_line": 100,
       "raw": "\n"
     },
     {
-      "id": "b000033",
+      "id": "b000034",
       "kind": "paragraph",
       "start_line": 101,
       "end_line": 105,
       "raw": "Schema definitions can also be exported with `schema.definition()` and restored\nwith `Schema::from_definition(value)`, or encoded using `Codec<Schema>`.\nThe versioned format preserves validation semantics and rejects native\nrefinements instead of silently discarding them. `SchemaBudget` shares an\nevaluation budget across multiple validations.\n"
     },
     {
-      "id": "b000034",
+      "id": "b000035",
       "kind": "blank",
       "start_line": 106,
       "end_line": 106,
       "raw": "\n"
     },
     {
-      "id": "b000035",
+      "id": "b000036",
       "kind": "heading",
       "start_line": 107,
       "end_line": 107,
@@ -283,28 +290,28 @@
       "title": "Ontology contracts"
     },
     {
-      "id": "b000036",
+      "id": "b000037",
       "kind": "blank",
       "start_line": 108,
       "end_line": 108,
       "raw": "\n"
     },
     {
-      "id": "b000037",
+      "id": "b000038",
       "kind": "paragraph",
       "start_line": 109,
       "end_line": 116,
       "raw": "The separate `iiJson::Ontology` target provides a portable semantic contract layer\ninspired by the object, property, link, interface and operation concepts of the\n[Palantir Ontology](https://www.palantir.com/docs/foundry/ontology/overview).\nIt adds reusable value types and semantic properties, polymorphic object types,\ntyped links with cardinality constraints, and action/function input, output and\ncapability declarations. Compiled catalogs and validated graph snapshots are\nowned and immutable. Snapshots support indexed object lookup and bounded,\ndirectional relationship traversal.\n"
     },
     {
-      "id": "b000038",
+      "id": "b000039",
       "kind": "blank",
       "start_line": 117,
       "end_line": 117,
       "raw": "\n"
     },
     {
-      "id": "b000039",
+      "id": "b000040",
       "kind": "fenced_code",
       "start_line": 118,
       "end_line": 121,
@@ -314,84 +321,84 @@
       "closed": true
     },
     {
-      "id": "b000040",
+      "id": "b000041",
       "kind": "blank",
       "start_line": 122,
       "end_line": 122,
       "raw": "\n"
     },
     {
-      "id": "b000041",
+      "id": "b000042",
       "kind": "paragraph",
       "start_line": 123,
       "end_line": 127,
       "raw": "Include `<iiJson/Ontology.h>` and use `ii::json::ontology::Catalog::compile` to\nvalidate a `Definition`. `encode(catalog)` / `decode<Catalog>(text)` exchange\nversioned manifests. `catalog.snapshot(data)` validates object identities,\ninterfaces, link endpoints, duplicate edges and both cardinality bounds before\nreturning a snapshot. Snapshot documents bind to an ontology ID and revision.\n"
     },
     {
-      "id": "b000042",
+      "id": "b000043",
       "kind": "blank",
       "start_line": 128,
       "end_line": 128,
       "raw": "\n"
     },
     {
-      "id": "b000043",
+      "id": "b000044",
       "kind": "paragraph",
       "start_line": 129,
       "end_line": 134,
       "raw": "The [creation example](example/creation-ontology.cpp) demonstrates a Project/Asset\nmodel, shared properties, an interface-based relationship, traversal, portable\nround trips and publish-action argument validation. The Korean\n[ontology contract](docs/ontology.md) documents the format, limits and extension\nboundaries. Execution, storage, authorization and inference belong to consumer\nmodules; read/write declarations are descriptive contracts, not permissions.\n"
     },
     {
-      "id": "b000044",
+      "id": "b000045",
       "kind": "blank",
       "start_line": 135,
       "end_line": 135,
       "raw": "\n"
     },
     {
-      "id": "b000045",
+      "id": "b000046",
       "kind": "paragraph",
       "start_line": 136,
       "end_line": 138,
       "raw": "The dependency direction within this module is Ontology → iiJson. Existing codec\nusers keep linking `iiJson::iiJson` without an ontology dependency. Neither target\nimports Core, Qt, storage, network or thread-pool packages.\n"
     },
     {
-      "id": "b000046",
+      "id": "b000047",
       "kind": "blank",
       "start_line": 139,
       "end_line": 139,
       "raw": "\n"
     },
     {
-      "id": "b000047",
+      "id": "b000048",
       "kind": "paragraph",
       "start_line": 140,
       "end_line": 144,
       "raw": "This output is not declared byte-compatible with Qt JSON or an RFC 8785 canonical\nencoding. Do not change Sync's hash input to this writer without format/version\nmigration. The first consumer, iiCSMIDI, uses it to validate an embedded metadata\nboundary while the existing Native authorship codec retains stored schema and\nformat semantics.\n"
     },
     {
-      "id": "b000048",
+      "id": "b000049",
       "kind": "blank",
       "start_line": 145,
       "end_line": 145,
       "raw": "\n"
     },
     {
-      "id": "b000049",
+      "id": "b000050",
       "kind": "paragraph",
       "start_line": 146,
       "end_line": 146,
       "raw": "Build, test and stage under `build/`:\n"
     },
     {
-      "id": "b000050",
+      "id": "b000051",
       "kind": "blank",
       "start_line": 147,
       "end_line": 147,
       "raw": "\n"
     },
     {
-      "id": "b000051",
+      "id": "b000052",
       "kind": "fenced_code",
       "start_line": 148,
       "end_line": 155,
@@ -401,56 +408,56 @@
       "closed": true
     },
     {
-      "id": "b000052",
+      "id": "b000053",
       "kind": "blank",
       "start_line": 156,
       "end_line": 156,
       "raw": "\n"
     },
     {
-      "id": "b000053",
+      "id": "b000054",
       "kind": "paragraph",
       "start_line": 157,
       "end_line": 158,
       "raw": "Alternatively, run `./install.sh` to build, test, stage under `build/install`,\nand run the independent installed consumer.\n"
     },
     {
-      "id": "b000054",
+      "id": "b000055",
       "kind": "blank",
       "start_line": 159,
       "end_line": 159,
       "raw": "\n"
     },
     {
-      "id": "b000055",
+      "id": "b000056",
       "kind": "paragraph",
       "start_line": 160,
       "end_line": 162,
       "raw": "The independent consumer in `tests/consumer` disables Qt, Threads and provider\nand Core discovery and checks that no Core target was imported. Native and WASM\nbuild/execution evidence are recorded by the integration validation, separately.\n"
     },
     {
-      "id": "b000056",
+      "id": "b000057",
       "kind": "blank",
       "start_line": 163,
       "end_line": 163,
       "raw": "\n"
     },
     {
-      "id": "b000057",
+      "id": "b000058",
       "kind": "paragraph",
       "start_line": 164,
       "end_line": 165,
-      "raw": "Original code is Apache-2.0; see `LICENSE`. Grammar reference:\n[RFC 8259](https://www.rfc-editor.org/rfc/rfc8259).\n"
+      "raw": "Original code is licensed under Apache 2.0. See `LICENSE`. Grammar reference:\n[RFC 8259](https://www.rfc-editor.org/rfc/rfc8259).\n"
     },
     {
-      "id": "b000058",
+      "id": "b000059",
       "kind": "blank",
       "start_line": 166,
       "end_line": 166,
       "raw": "\n"
     },
     {
-      "id": "b000059",
+      "id": "b000060",
       "kind": "heading",
       "start_line": 167,
       "end_line": 167,
@@ -459,170 +466,156 @@
       "title": "License"
     },
     {
-      "id": "b000060",
+      "id": "b000061",
       "kind": "blank",
       "start_line": 168,
       "end_line": 168,
       "raw": "\n"
     },
     {
-      "id": "b000061",
+      "id": "b000062",
       "kind": "paragraph",
       "start_line": 169,
       "end_line": 169,
       "raw": "SPDX-License-Identifier: Apache-2.0\n"
     },
     {
-      "id": "b000062",
+      "id": "b000063",
       "kind": "blank",
       "start_line": 170,
       "end_line": 170,
       "raw": "\n"
     },
     {
-      "id": "b000063",
+      "id": "b000064",
       "kind": "paragraph",
       "start_line": 171,
-      "end_line": 175,
-      "raw": "iiJson is licensed under the\n[Apache License, Version 2.0](LICENSE) (SPDX `Apache-2.0`).\nThe copyright notice is `Copyright (c) 2026 iisacc`. Attribution for this\ndistribution is in [NOTICE](NOTICE). The Korean statement of the same policy\nis [docs/License.md](docs/License.md).\n"
-    },
-    {
-      "id": "b000064",
-      "kind": "blank",
-      "start_line": 176,
-      "end_line": 176,
-      "raw": "\n"
+      "end_line": 173,
+      "raw": "The original code and documentation in this repository are licensed under the\n[Apache License 2.0](LICENSE). Third-party code, libraries, fonts, tools, and model\nweights retain their respective licenses.\n"
     },
     {
       "id": "b000065",
-      "kind": "paragraph",
-      "start_line": 177,
-      "end_line": 178,
-      "raw": "iisacc products under Product are licensed under the GNU Affero General\nPublic License (AGPL).\n"
+      "kind": "blank",
+      "start_line": 174,
+      "end_line": 174,
+      "raw": "\n"
     },
     {
-      "id": "b000066",
+      "kind": "paragraph",
+      "start_line": 175,
+      "end_line": 176,
+      "raw": "The copyright notice and distribution attribution are in [NOTICE](NOTICE).\nSee [docs/License.md](docs/License.md) for the Korean license guide.\n",
+      "id": "b000066"
+    },
+    {
+      "id": "b000067",
+      "kind": "blank",
+      "start_line": 177,
+      "end_line": 177,
+      "raw": "\n"
+    },
+    {
+      "id": "b000068",
+      "kind": "heading",
+      "start_line": 178,
+      "end_line": 178,
+      "raw": "## Source header layout\n",
+      "level": 2,
+      "title": "Source header layout"
+    },
+    {
+      "id": "b000069",
       "kind": "blank",
       "start_line": 179,
       "end_line": 179,
       "raw": "\n"
     },
     {
-      "id": "b000067",
+      "id": "b000070",
       "kind": "paragraph",
       "start_line": 180,
-      "end_line": 181,
-      "raw": "Third-party and vendored code, libraries, fonts, tools, and model weights\nkeep their original licenses.\n"
-    },
-    {
-      "id": "b000068",
-      "kind": "blank",
-      "start_line": 182,
-      "end_line": 182,
-      "raw": "\n"
-    },
-    {
-      "id": "b000069",
-      "kind": "heading",
-      "start_line": 183,
-      "end_line": 183,
-      "raw": "## Source header layout\n",
-      "level": 2,
-      "title": "Source header layout"
-    },
-    {
-      "id": "b000070",
-      "kind": "blank",
-      "start_line": 184,
-      "end_line": 184,
-      "raw": "\n"
-    },
-    {
-      "id": "b000071",
-      "kind": "paragraph",
-      "start_line": 185,
-      "end_line": 191,
+      "end_line": 186,
       "raw": "Public headers and implementations live together under `src/`, with schema and\nontology responsibilities in their own subdirectories. Existing `<iiJson/...>`\npublic include names remain unchanged.\nThere is no separate authored `include/` tree. Existing public `#include` names\nand exported CMake target names remain unchanged; installation still places only public\nheaders in the package include directory. Generated export headers belong to\n`build/`, not to the authored source tree.\n"
     },
     {
-      "id": "b000072",
+      "id": "b000071",
       "kind": "blank",
-      "start_line": 192,
-      "end_line": 192,
+      "start_line": 187,
+      "end_line": 187,
       "raw": "\n"
     },
     {
-      "id": "b000073",
+      "id": "b000072",
       "kind": "heading",
-      "start_line": 193,
-      "end_line": 193,
+      "start_line": 188,
+      "end_line": 188,
       "raw": "## Value migration\n",
       "level": 2,
       "title": "Value migration"
     },
     {
-      "id": "b000074",
+      "id": "b000073",
       "kind": "blank",
-      "start_line": 194,
-      "end_line": 194,
+      "start_line": 189,
+      "end_line": 189,
       "raw": "\n"
     },
     {
-      "id": "b000075",
+      "id": "b000074",
       "kind": "paragraph",
-      "start_line": 195,
-      "end_line": 201,
+      "start_line": 190,
+      "end_line": 196,
       "raw": "`ii::json::Value` is now a distinct type, not an alias of `ii::core::Value`.\n`ValueKind`, `Bytes` and value-access errors now belong to `ii::json`. Callers\nthat shared Core values must migrate and rebuild because this changes source\nand binary compatibility. Applications can explicitly deep-copy between the\ntypes with the independently configured [Core value adapter](example/CoreValue/);\nthis adapter is never included or linked by the base SDK. See\n[the independence contract](docs/sdk-independence.md).\n"
     },
     {
-      "id": "b000076",
+      "id": "b000075",
       "kind": "blank",
-      "start_line": 202,
-      "end_line": 202,
+      "start_line": 197,
+      "end_line": 197,
       "raw": "\n"
     },
     {
-      "id": "b000077",
+      "id": "b000076",
       "kind": "paragraph",
-      "start_line": 203,
-      "end_line": 205,
+      "start_line": 198,
+      "end_line": 200,
       "raw": "Validate this layout from the SDK workspace with\n`python3 -B tests/test_source_header_layout.py`. Reconfigure, build, run CTest,\nand verify a staged installed consumer after changing source/header paths.\n"
     },
     {
-      "id": "b000078",
+      "id": "b000077",
       "kind": "blank",
-      "start_line": 206,
-      "end_line": 206,
+      "start_line": 201,
+      "end_line": 201,
       "raw": "\n"
     },
     {
-      "id": "b000079",
+      "id": "b000078",
       "kind": "html",
-      "start_line": 207,
-      "end_line": 207,
+      "start_line": 202,
+      "end_line": 202,
       "raw": "<!-- workspace-docs:readme:start -->\n"
     },
     {
-      "id": "b000080",
+      "id": "b000079",
       "kind": "heading",
-      "start_line": 208,
-      "end_line": 208,
+      "start_line": 203,
+      "end_line": 203,
       "raw": "## Documentation entry points\n",
       "level": 2,
       "title": "Documentation entry points"
     },
     {
-      "id": "b000081",
+      "id": "b000080",
       "kind": "blank",
-      "start_line": 209,
-      "end_line": 209,
+      "start_line": 204,
+      "end_line": 204,
       "raw": "\n"
     },
     {
-      "id": "b000082",
+      "id": "b000081",
       "kind": "list",
-      "start_line": 210,
-      "end_line": 213,
+      "start_line": 205,
+      "end_line": 208,
       "raw": "- Human overview: this English `README.md`.\n- Agent instructions: [AGENT.md](AGENT.md).\n- Human documentation: [documentation index](docs/README.md).\n- Structured agent documentation: [agent index](docs/agent-index.json).\n",
       "items": [
         {
@@ -648,11 +641,69 @@
       ]
     },
     {
-      "id": "b000083",
+      "id": "b000082",
       "kind": "html",
+      "start_line": 209,
+      "end_line": 209,
+      "raw": "<!-- workspace-docs:readme:end -->\n"
+    },
+    {
+      "id": "b000083",
+      "kind": "blank",
+      "start_line": 210,
+      "end_line": 210,
+      "raw": "\n"
+    },
+    {
+      "kind": "thematic_break",
+      "start_line": 211,
+      "end_line": 211,
+      "raw": "---\n",
+      "id": "b000084"
+    },
+    {
+      "kind": "paragraph",
+      "start_line": 212,
+      "end_line": 212,
+      "raw": "수정: Codex (GPT-6) · 2026-12-09 21:46 KST · Apache-2.0 고지와 제품 라이선스 범위 정리\n",
+      "id": "b000085"
+    },
+    {
+      "id": "b000086",
+      "kind": "blank",
+      "start_line": 213,
+      "end_line": 213,
+      "raw": "\n"
+    },
+    {
+      "kind": "heading",
       "start_line": 214,
       "end_line": 214,
-      "raw": "<!-- workspace-docs:readme:end -->\n"
+      "raw": "## 작성·변경 기록\n",
+      "level": 2,
+      "title": "작성·변경 기록",
+      "id": "b000087"
+    },
+    {
+      "id": "b000088",
+      "kind": "blank",
+      "start_line": 215,
+      "end_line": 215,
+      "raw": "\n"
+    },
+    {
+      "kind": "list",
+      "start_line": 216,
+      "end_line": 216,
+      "raw": "- 변경: Codex | 2026-12-09T21:46:21+09:00 | Apache-2.0 고지와 제품 라이선스 범위 정리\n",
+      "items": [
+        {
+          "marker": "-",
+          "text": "변경: Codex | 2026-12-09T21:46:21+09:00 | Apache-2.0 고지와 제품 라이선스 범위 정리",
+          "checked": null
+        }
+      ],
+      "id": "b000089"
     }
   ],
   "outline": [
@@ -665,7 +716,7 @@
       "start_line": 1
     },
     {
-      "block_id": "b000023",
+      "block_id": "b000024",
       "parent_id": "b000001",
       "level": 2,
       "title": "Domain schemas",
@@ -673,7 +724,7 @@
       "start_line": 65
     },
     {
-      "block_id": "b000035",
+      "block_id": "b000036",
       "parent_id": "b000001",
       "level": 2,
       "title": "Ontology contracts",
@@ -681,7 +732,7 @@
       "start_line": 107
     },
     {
-      "block_id": "b000059",
+      "block_id": "b000060",
       "parent_id": "b000001",
       "level": 2,
       "title": "License",
@@ -689,70 +740,92 @@
       "start_line": 167
     },
     {
-      "block_id": "b000069",
+      "block_id": "b000068",
       "parent_id": "b000001",
       "level": 2,
       "title": "Source header layout",
       "anchor": "source-header-layout",
-      "start_line": 183
+      "start_line": 178
     },
     {
-      "block_id": "b000073",
+      "block_id": "b000072",
       "parent_id": "b000001",
       "level": 2,
       "title": "Value migration",
       "anchor": "value-migration",
-      "start_line": 193
+      "start_line": 188
     },
     {
-      "block_id": "b000080",
+      "block_id": "b000079",
       "parent_id": "b000001",
       "level": 2,
       "title": "Documentation entry points",
       "anchor": "documentation-entry-points",
-      "start_line": 208
+      "start_line": 203
+    },
+    {
+      "block_id": "b000087",
+      "parent_id": "b000001",
+      "level": 2,
+      "title": "작성·변경 기록",
+      "anchor": "작성변경-기록",
+      "start_line": 214
     }
   ],
   "indexes": {
     "directive_candidates": [
       {
-        "block_id": "b000009",
+        "block_id": "b000010",
         "line": 16,
         "text": "settings field, so MSVC builds do not depend on libc++ transitive includes.",
         "basis": "lexical_match",
         "context": "paragraph"
       },
       {
-        "block_id": "b000015",
+        "block_id": "b000016",
+        "line": 30,
+        "text": "The codec implements an RFC 8259 profile: UTF-8 only, no BOM, comments or trailing",
+        "basis": "lexical_match",
+        "context": "paragraph"
+      },
+      {
+        "block_id": "b000016",
         "line": 35,
         "text": "as unsigned. Integer overflow never falls back to double. Decimal/exponent tokens",
         "basis": "lexical_match",
         "context": "paragraph"
       },
       {
-        "block_id": "b000025",
+        "block_id": "b000026",
         "line": 68,
         "text": "required/optional fields, nested objects and arrays, nullable values, numeric",
         "basis": "lexical_match",
         "context": "paragraph"
       },
       {
-        "block_id": "b000047",
+        "block_id": "b000048",
         "line": 141,
         "text": "encoding. Do not change Sync's hash input to this writer without format/version",
         "basis": "lexical_match",
         "context": "paragraph"
       },
       {
-        "block_id": "b000075",
-        "line": 197,
+        "block_id": "b000070",
+        "line": 184,
+        "text": "and exported CMake target names remain unchanged; installation still places only public",
+        "basis": "lexical_match",
+        "context": "paragraph"
+      },
+      {
+        "block_id": "b000074",
+        "line": 192,
         "text": "that shared Core values must migrate and rebuild because this changes source",
         "basis": "lexical_match",
         "context": "paragraph"
       },
       {
-        "block_id": "b000075",
-        "line": 200,
+        "block_id": "b000074",
+        "line": 195,
         "text": "this adapter is never included or linked by the base SDK. See",
         "basis": "lexical_match",
         "context": "paragraph"
@@ -760,7 +833,7 @@
     ],
     "commands": [
       {
-        "block_id": "b000051",
+        "block_id": "b000052",
         "language": "sh",
         "code": "cmake -S . -B build -DCMAKE_BUILD_TYPE=Release \\\n  -DCMAKE_DISABLE_FIND_PACKAGE_iiSDKCore=ON -DCMAKE_DISABLE_FIND_PACKAGE_Qt6=ON \\\n  -DCMAKE_INSTALL_PREFIX=\"$PWD/build/install\"\ncmake --build build --parallel 4\nctest --test-dir build --output-on-failure\ncmake --install build\n"
       }
@@ -774,122 +847,122 @@
         "line": 3
       },
       {
-        "block_id": "b000019",
+        "block_id": "b000020",
         "label": "duplicate-key policy",
         "target": "docs/duplicate-key-policy.md",
         "kind": "relative",
         "line": 57
       },
       {
-        "block_id": "b000019",
+        "block_id": "b000020",
         "label": "example",
         "target": "example/legacy-duplicate-policy.cpp",
         "kind": "relative",
         "line": 58
       },
       {
-        "block_id": "b000029",
+        "block_id": "b000030",
         "label": "domain example",
         "target": "example/domain-schema.cpp",
         "kind": "relative",
         "line": 92
       },
       {
-        "block_id": "b000029",
+        "block_id": "b000030",
         "label": "domain schema contract",
         "target": "docs/domain-schema.md",
         "kind": "relative",
         "line": 94
       },
       {
-        "block_id": "b000037",
+        "block_id": "b000038",
         "label": "Palantir Ontology",
         "target": "https://www.palantir.com/docs/foundry/ontology/overview",
         "kind": "external",
         "line": 111
       },
       {
-        "block_id": "b000043",
+        "block_id": "b000044",
         "label": "creation example",
         "target": "example/creation-ontology.cpp",
         "kind": "relative",
         "line": 129
       },
       {
-        "block_id": "b000043",
+        "block_id": "b000044",
         "label": "ontology contract",
         "target": "docs/ontology.md",
         "kind": "relative",
         "line": 132
       },
       {
-        "block_id": "b000057",
+        "block_id": "b000058",
         "label": "RFC 8259",
         "target": "https://www.rfc-editor.org/rfc/rfc8259",
         "kind": "external",
         "line": 165
       },
       {
-        "block_id": "b000063",
-        "label": "Apache License, Version 2.0",
+        "block_id": "b000064",
+        "label": "Apache License 2.0",
         "target": "LICENSE",
         "kind": "relative",
         "line": 172
       },
       {
-        "block_id": "b000063",
+        "block_id": "b000066",
         "label": "NOTICE",
         "target": "NOTICE",
-        "kind": "relative",
-        "line": 174
-      },
-      {
-        "block_id": "b000063",
-        "label": "docs/License.md",
-        "target": "docs/License.md",
         "kind": "relative",
         "line": 175
       },
       {
-        "block_id": "b000075",
+        "block_id": "b000066",
+        "label": "docs/License.md",
+        "target": "docs/License.md",
+        "kind": "relative",
+        "line": 176
+      },
+      {
+        "block_id": "b000074",
         "label": "Core value adapter",
         "target": "example/CoreValue/",
         "kind": "relative",
-        "line": 199
+        "line": 194
       },
       {
-        "block_id": "b000075",
+        "block_id": "b000074",
         "label": "the independence contract",
         "target": "docs/sdk-independence.md",
         "kind": "relative",
-        "line": 201
+        "line": 196
       },
       {
-        "block_id": "b000082",
+        "block_id": "b000081",
         "label": "AGENT.md",
         "target": "AGENT.md",
         "kind": "relative",
-        "line": 211
+        "line": 206
       },
       {
-        "block_id": "b000082",
+        "block_id": "b000081",
         "label": "documentation index",
         "target": "docs/README.md",
         "kind": "relative",
-        "line": 212
+        "line": 207
       },
       {
-        "block_id": "b000082",
+        "block_id": "b000081",
         "label": "agent index",
         "target": "docs/agent-index.json",
         "kind": "relative",
-        "line": 213
+        "line": 208
       }
     ],
     "tables": []
   },
   "provenance": {
-    "generator": "workspace-docs",
+    "generator": "codex-document-projection",
     "version": "1.0.0",
     "profile": "lossless-blocks-v1",
     "derived": true
